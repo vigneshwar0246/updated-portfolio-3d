@@ -67,7 +67,7 @@ main{background:var(--bg)}.hero,.section,footer{max-width:var(--max)}.hero{min-h
 body{background:radial-gradient(circle at 84% 4%,#f4f5f1 0,transparent 34%),#e2e4e0;color:#222522}
 .site-header{background:rgba(226,228,224,.9);border-color:rgba(34,37,34,.14)}.site-header nav a{color:#535954}.site-header nav a:hover,.site-header nav a.active{color:#222522}.resume-btn{background:#f7f7f4;color:#222522;border-color:#222522}.resume-btn:hover{background:#ff4b00;color:#fff}
 .key-portal{background:#e1e3df;color:#222522}.key-portal:after{background:radial-gradient(circle at 78% 10%,rgba(250,251,248,.9),transparent 32%),linear-gradient(125deg,rgba(255,255,255,.42),transparent 48%)}.key-portal .portal-top{color:#222522}.key-portal .portal-hint{color:#222522}.deck-bed{background:#242724;border-color:#737773}.keycap{background:linear-gradient(145deg,#fff 0%,#f6f6f3 48%,#d0d3d0 100%);color:#454a46}.keycap:hover,.keycap:focus-visible{background:linear-gradient(145deg,#ff7c37,#ff4b00 58%,#bd2700);color:#fff}.key-portfolio{background:linear-gradient(145deg,#ff8a45,#ff4b00 58%,#bd2700);color:#fff}.portal-back-btn{background:rgba(247,247,244,.86);color:#222522;border-color:#222522}.portal-back-btn:hover{background:#222522;color:#fff}
-.cinematic-intro .intro-shade{background:linear-gradient(90deg,rgba(3,6,6,.72),rgba(3,6,6,.12) 78%),linear-gradient(0deg,rgba(3,6,6,.46),transparent 38%,rgba(3,6,6,.2))}.cinematic-intro .intro-overline span,.cinematic-intro .intro-caption span{color:#ff6a2b}.intro-cta{background:#ff4b00}
+.cinematic-intro .intro-shade{background:linear-gradient(90deg,rgba(3,6,6,.72),rgba(3,6,6,.12) 78%),linear-gradient(0deg,rgba(3,6,6,.46),transparent 38%,rgba(3,6,6,.2))}.cinematic-intro .intro-overline span,.cinematic-intro .intro-caption span{color:#fff}.intro-cta{background:#ff4b00}
 
 /* The supplied reference reaches the keypad reveal at roughly 6s of the 10s film. */
 @keyframes referenceOverlayFade{0%,52%{opacity:0;transform:translateY(calc(-50% + 18px))}62%,88%{opacity:1;transform:translateY(-50%)}100%{opacity:0;transform:translateY(calc(-50% - 12px))}}
@@ -95,6 +95,12 @@ body{background:radial-gradient(circle at 84% 4%,#f4f5f1 0,transparent 34%),#e2e
 /* Back-face ornament: remove the diagonal stripe and keep the dragon behind the copy. */
 .id-card-back:before{background:none!important}.id-card-back .card-corner,.id-card-back .id-back-title,.id-card-back p,.id-card-back .id-back-grid,.id-card-back .id-footer{z-index:1}
 .back-dragon{position:absolute;z-index:0;right:4px;bottom:12px;width:108px;height:122px;opacity:.95;pointer-events:none;background:url('/images/profile/orange-dragon-ornament.png') right bottom/contain no-repeat}.id-card-back .id-back-title,.id-card-back p,.id-card-back .id-back-grid,.id-card-back .id-footer,.id-card-back .card-corner{position:relative;z-index:1}
+
+/* Restore the original overlay copy; only its 10-second fade timing follows the reference film. */
+@keyframes originalOverlayFade{0%,4%{opacity:0;transform:translateY(calc(-50% + 18px))}10%,34%{opacity:1;transform:translateY(-50%)}42%,100%{opacity:0;transform:translateY(calc(-50% - 10px))}}
+@keyframes originalIndexFade{0%,4%{opacity:0}10%,34%{opacity:1}42%,100%{opacity:0}}
+.cinematic-intro .intro-copy{display:block;opacity:0;animation:originalOverlayFade 10s ease both}.cinematic-intro .intro-line{opacity:1}.cinematic-intro .intro-index{opacity:1;animation:originalIndexFade 10s ease both}
+@media(prefers-reduced-motion:reduce){.cinematic-intro .intro-copy,.cinematic-intro .intro-index{animation:none;opacity:1;transform:none}}
 
 /* Small layout corrections: keep hero labels separated and project cards tighter. */
 .hero-copy .kicker{display:block;margin:28px 0 0;line-height:1.3}
