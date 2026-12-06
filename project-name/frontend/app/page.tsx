@@ -1,12 +1,13 @@
 "use client";
 
-import { CSSProperties, FormEvent, ReactNode, useEffect, useRef, useState } from "react";
+import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 
 const RESUME_URL = "/resume.pdf";
 const socials = {
   github: "https://github.com/vigneshwar0246",
   leetcode: "https://leetcode.com/u/vigneshwar_vicky/",
+  linkedin: "https://www.linkedin.com/in/vigneshwar0246/",
 };
 
 const skillGroups = [
@@ -201,7 +202,7 @@ export default function Home() {
     </header>
 
     <main className={entered ? "site-entered" : ""}>
-      <section id="home" className="hero reveal"><div className="hero-copy"><div className="eyebrow"><span /> OPEN TO BUILDING INTELLIGENT SYSTEMS</div><p className="kicker">AI & MACHINE LEARNING ENGINEER</p><h1>Intelligence, built for <i>real life.</i></h1><p className="hero-text">I design and ship practical systems across Computer Vision, Generative AI, Digital Twins and full-stack engineering.</p><div className="hero-actions"><button className="primary" onClick={() => go("projects")}>View projects <Icon name="arrow" /></button><button className="secondary" onClick={() => go("contact")}>Contact me</button></div><div className="hero-meta"><span><Icon name="location" size={17} /> Erode, Tamil Nadu, India</span><span className="social-row"><a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={socials.leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a></span></div></div>
+      <section id="home" className="hero reveal"><div className="hero-copy"><div className="eyebrow"><span /> OPEN TO BUILDING INTELLIGENT SYSTEMS</div><p className="kicker">AI & MACHINE LEARNING ENGINEER</p><h1>Intelligence, built for <i>real life.</i></h1><p className="hero-text">I design and ship practical systems across Computer Vision, Generative AI, Digital Twins and full-stack engineering.</p><div className="hero-actions"><button className="primary" onClick={() => go("projects")}>View projects <Icon name="arrow" /></button><button className="secondary" onClick={() => go("contact")}>Contact me</button></div><div className="hero-meta"><span><Icon name="location" size={17} /> Erode, Tamil Nadu, India</span><span className="social-row"><a className="social-chip" href={socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a className="social-chip" href={socials.leetcode} target="_blank" rel="noopener noreferrer">LeetCode ↗</a><a className="social-chip" href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></span></div></div>
         <InteractiveIDCard />
       </section>
 
@@ -215,7 +216,7 @@ export default function Home() {
 
       <section id="experience" className="section reveal"><SectionHead index="05" label="Experience" title={<>Research-minded.<br /><i>Builder-led.</i></>} /><div className="experience-card"><span className="section-tag">07 DEC 2026 — PRESENT</span><h3>Trikon Software Labs LLP</h3><p className="project-sub">AI Intern</p><p>Artificial Intelligence and Machine Learning research and development, with a focus on model evaluation, implementation and building AI-powered applications.</p><div className="chips compact"><span>AI / ML R&amp;D</span><span>Model evaluation</span><span>Applied systems</span></div></div></section>
 
-      <section id="achievements" className="section reveal"><SectionHead index="06" label="Recognition" title={<>Achievements & <i>recognition.</i></>} /><div className="achievement-grid"><article><span>01 / TECHVORTEX&apos;26</span><h3>First Prize</h3><p>24-hour hackathon · 18–19 September 2026 · KEC Coding Forum.</p></article><article><span>02 / CLOUDFEST&apos;26</span><h3>First Prize</h3><p>UI Designathon · 15 October 2026 · Cloud Users Group.</p></article><article><span>03 / EXODIA 2K26</span><h3>Second Prize</h3><p>Project Presentation · 12 October 2026 · KEC ISTE Students&apos; Chapter.</p></article></div><div className="certificate-grid">{[["Screenshot 2026-11-30 213632.png", "TECHVORTEX&apos;26", "First Prize — 24-Hour Hackathon"], ["Screenshot 2026-11-30 215308.png", "CLOUDFEST&apos;26", "First Prize — UI Designathon"], ["Exodia Winners .png", "EXODIA 2K26", "Second Prize — Project Presentation"]].map(([image, title, caption], i) => <article className="certificate-card" key={title}><div className="certificate-image"><img src={`/images/certificates/${image}`} alt={`${title} certificate`} /><span>ORIGINAL CERTIFICATE</span></div><small>0{i + 1}</small><h3 dangerouslySetInnerHTML={{ __html: title }} /><p>{caption}</p></article>)}</div></section>
+      <section id="achievements" className="section reveal"><SectionHead index="06" label="Recognition" title={<>Achievements & <i>recognition.</i></>} /><div className="certificate-grid">{[["Screenshot 2026-11-30 213632.png", "TECHVORTEX&apos;26", "First Prize — 24-Hour Hackathon"], ["Screenshot 2026-11-30 215308.png", "CLOUDFEST&apos;26", "First Prize — UI Designathon"], ["Screenshot 2026-11-30 224838.png", "EXODIA 2K26", "Second Prize — Project Presentation"]].map(([image, title, caption], i) => <article className="certificate-card" key={title}><div className="certificate-image"><img src={`/images/certificates/${image}`} alt={`${title} certificate`} /></div><small>0{i + 1}</small><h3 dangerouslySetInnerHTML={{ __html: title }} /><p>{caption}</p><a className="certificate-download" href={`/images/certificates/${image}`} download>Download certificate ↓</a></article>)}</div></section>
 
       <section id="contact" className="section contact reveal"><div className="contact-copy"><span className="section-tag">07 / CONTACT</span><h2>Let&apos;s build something <i>meaningful.</i></h2><p>Have an opportunity, project idea, or collaboration in mind? Feel free to reach out.</p><div className="contact-links"><a href="mailto:vigneshwar0246@gmail.com"><Icon name="mail" />vigneshwar0246@gmail.com</a><a href="tel:+916381059809"><Icon name="phone" />+91 63810 59809</a><span><Icon name="location" />Erode, Tamil Nadu, India</span></div><div className="social-row large"><a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
         <form className="contact-form" onSubmit={submit} noValidate><label>Name<input name="name" maxLength={80} autoComplete="name" aria-describedby="name-error" /><small id="name-error" className="field-error" /></label><label>Email<input name="email" type="email" maxLength={120} autoComplete="email" aria-describedby="email-error" /><small id="email-error" className="field-error" /></label><label>Message<textarea name="message" rows={5} maxLength={1000} aria-describedby="message-error" /><small id="message-error" className="field-error" /></label><button className="primary" type="submit">Send message <Icon name="arrow" /></button><p className="privacy">This form is a front-end demonstration and does not transmit or store your information. <a href="mailto:vigneshwar0246@gmail.com">Send an email directly.</a></p></form>
@@ -230,18 +231,87 @@ export default function Home() {
 
 function InteractiveIDCard() {
   const [flipped, setFlipped] = useState(false);
-  const [tilt, setTilt] = useState({ x: 0, y: -7 });
-  const onMove = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const box = event.currentTarget.getBoundingClientRect();
-    setTilt({ x: ((event.clientY - box.top) / box.height - 0.5) * -8, y: ((event.clientX - box.left) / box.width - 0.5) * 12 });
+  const cardRef = useRef<HTMLButtonElement>(null);
+  const strapRef = useRef<HTMLSpanElement>(null);
+  const connectorRef = useRef<HTMLSpanElement>(null);
+  const dragRef = useRef({ active: false, moved: false, lastX: 0, lastTime: 0, interactionUntil: 0 });
+  const physicsRef = useRef({ angle: 0, velocity: 0.8, startedAt: 0 });
+  const flipRef = useRef({ angle: 0, target: 0, velocity: 0 });
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      cardRef.current?.style.setProperty("transform", "rotateZ(0deg) rotateY(0deg)");
+      return;
+    }
+    let frame = 0;
+    physicsRef.current.startedAt = performance.now();
+    const tick = (time: number) => {
+      const physics = physicsRef.current;
+      const elapsed = time - physics.startedAt;
+      if (!dragRef.current.active) {
+        const entrance = elapsed < 4800;
+        if (entrance) {
+          physics.velocity += -physics.angle * 0.0048;
+          physics.velocity *= 0.982;
+        } else {
+          const idleTarget = Math.sin(time / 1500) * 3.8 + Math.sin(time / 2650) * 1.1;
+          physics.velocity += (idleTarget - physics.angle) * 0.0024;
+          physics.velocity *= 0.963;
+        }
+        physics.angle += physics.velocity;
+      }
+      const maxAngle = performance.now() < dragRef.current.interactionUntil ? 30 : (elapsed < 4800 ? 25 : 5.5);
+      physics.angle = Math.max(-maxAngle, Math.min(maxAngle, physics.angle));
+      if (Math.abs(physics.angle) >= maxAngle && Math.sign(physics.velocity) === Math.sign(physics.angle)) physics.velocity = 0;
+      const flip = flipRef.current;
+      const flipDelta = flip.target - flip.angle;
+      flip.velocity += flipDelta * 0.012;
+      flip.velocity *= 0.78;
+      flip.angle += flip.velocity;
+      if (Math.abs(flipDelta) < 0.2 && Math.abs(flip.velocity) < 0.2) { flip.angle = flip.target; flip.velocity = 0; }
+      cardRef.current?.style.setProperty("transform", `rotateZ(${physics.angle}deg) rotateY(${flip.angle}deg)`);
+      const wobble = Math.sin(time / 420) * 0.12;
+      strapRef.current?.style.setProperty("transform", `translateX(-50%) rotateZ(${physics.angle * 0.45 + wobble}deg)`);
+      connectorRef.current?.style.setProperty("transform", `translateX(-50%) rotateZ(${physics.angle * 0.75 + wobble * 0.5}deg)`);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const onPointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    const drag = dragRef.current;
+    drag.active = true; drag.moved = false; drag.lastX = event.clientX; drag.lastTime = performance.now();
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
-    return <div className="id-card-stage" onMouseMove={onMove} onMouseLeave={() => setTilt({ x: 0, y: -7 })}>
-      <span className="id-tag-connector" aria-hidden="true"><span className="id-tag-hole" /></span>
-      <button className={`id-card ${flipped ? "is-flipped" : ""}`} style={{ "--card-x": `${tilt.x}deg`, "--card-y": `${tilt.y}deg` } as CSSProperties} onClick={() => setFlipped(value => !value)} aria-label={flipped ? "Show front of ID card" : "Show back of ID card"}>
+  const onPointerMove = (event: React.PointerEvent<HTMLButtonElement>) => {
+    const drag = dragRef.current;
+    if (!drag.active) return;
+    const now = performance.now(); const dt = Math.max(8, now - drag.lastTime);
+    const dx = event.clientX - drag.lastX;
+    if (Math.abs(dx) > 3) drag.moved = true;
+    const physics = physicsRef.current;
+    physics.angle = Math.max(-30, Math.min(30, physics.angle + dx * 0.18));
+    physics.velocity = Math.max(-1.25, Math.min(1.25, (dx / dt) * 0.18 * 16));
+    drag.interactionUntil = now + 2400;
+    drag.lastX = event.clientX; drag.lastTime = now;
+  };
+  const onPointerUp = (event: React.PointerEvent<HTMLButtonElement>) => {
+    dragRef.current.active = false;
+    event.currentTarget.releasePointerCapture?.(event.pointerId);
+  };
+  const onClick = () => {
+    if (dragRef.current.moved) { dragRef.current.moved = false; return; }
+    flipRef.current.target = flipRef.current.target === 0 ? 180 : 0;
+    setFlipped(value => !value);
+  };
+  return <div className="id-card-stage">
+      <span ref={strapRef} className="id-strap" aria-hidden="true" />
+      <span ref={connectorRef} className="id-tag-connector" aria-hidden="true"><span className="id-tag-hole" /></span>
+      <button ref={cardRef} className="id-card" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} onClick={onClick} aria-label={flipped ? "Show front of ID card" : "Show back of ID card"}>
         <span className="id-card-face id-card-front"><span className="card-corner">VT / 026</span><span className="card-status">AVAILABLE TO BUILD</span><div className="id-photo"><img src="/images/profile/vicky1.jpeg" alt="Vigneshwar" /></div><span className="id-name">Vigneshwar</span><span className="id-role">AI &amp; Machine Learning Engineer</span><span className="id-footer">COMPUTER VISION · GEN AI · DIGITAL TWINS</span></span>
-        <span className="id-card-face id-card-back"><span className="card-corner">PORTFOLIO / 01</span><span className="id-back-title">SYSTEMS<br /><i>with purpose.</i></span><p>I build practical intelligent systems across perception, language and engineering workflows.</p><div className="id-back-grid"><span>VISION</span><span>LLMs</span><span>FULL-STACK</span><span>SIMULATION</span></div><span className="id-footer">github.com/vigneshwar0246</span></span>
-    </button>
+        <span className="id-card-face id-card-back"><span className="card-corner">PORTFOLIO / 01</span><span className="back-dragon" aria-hidden="true" /><span className="id-back-title">SYSTEMS<br /><i>with purpose.</i></span><p>I build practical intelligent systems across perception, language and engineering workflows.</p><div className="id-back-grid"><span>VISION</span><span>LLMs</span><span>FULL-STACK</span><span>SIMULATION</span></div><span className="id-footer">github.com/vigneshwar0246</span></span>
+      </button>
     <span className="id-card-hint">CLICK TO FLIP / MOVE TO TILT</span>
   </div>;
 }
