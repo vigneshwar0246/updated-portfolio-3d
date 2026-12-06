@@ -1,12 +1,12 @@
 import Navbar from './components/Navbar';
-import Home from './pages/Home';
-import About from './pages/About';
-import Skills from './pages/Skills';
-import Projects from './pages/Projects';
-import Education from './pages/Education';
-import Experience from './pages/Experience';
-import Certificates from './pages/Certificates';
-import Contact from './pages/Contact';
+import Home from './sections/Home';
+import About from './sections/About';
+import Skills from './sections/Skills';
+import Projects from './sections/Projects';
+import Education from './sections/Education';
+import Experience from './sections/Experience';
+import Certificates from './sections/Certificates';
+import Contact from './sections/Contact';
 import Footer from './components/Footer';
 
 export default function App() {
