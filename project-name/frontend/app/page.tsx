@@ -1,33 +1,33 @@
 "use client";
 
-import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
+import { CSSProperties, FormEvent, ReactNode, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const RESUME_URL = "/resume.pdf";
 const socials = {
   github: "https://github.com/vigneshwar0246",
-  linkedin: "https://www.linkedin.com/in/vigneshwar0246/",
   leetcode: "https://leetcode.com/u/vigneshwar_vicky/",
 };
 
 const skillGroups = [
-  ["Programming", ["Python", "Java", "C", "C++"]],
-  ["Web", ["HTML5", "CSS3", "JavaScript", "React.js"]],
-  ["Databases", ["MySQL", "MongoDB"]],
-  ["AI / ML DOMAIN", ["Machine Learning", "Deep Learning", "NLP"]],
-  ["Libraries", ["TensorFlow", "Scikit-learn", "Pandas", "NumPy", "Matplotlib"]],
-  ["Developer tools", ["Git", "GitHub", "Visual Studio Code", "Google Colab", "Jupyter Notebook"]],
-  ["Core CS", ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems"]],
+  ["Programming", ["Python", "Java", "C"]],
+  ["AI / ML", ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "LLMs"]],
+  ["Computer Vision", ["YOLO", "OpenCV", "Object Detection", "Object Tracking"]],
+  ["Generative AI", ["Ollama", "RAG", "FAISS", "Whisper", "Local LLMs"]],
+  ["Backend", ["FastAPI", "Node.js", "Python"]],
+  ["Frontend", ["React", "TypeScript", "JavaScript", "Next.js"]],
+  ["Data", ["MongoDB", "MySQL", "SQLite", "PostgreSQL"]],
+  ["Tools", ["Git", "GitHub", "VS Code", "Jupyter", "Colab", "Docker", "Vercel"]],
 ] as const;
 
 const projects = [
-  { n: "01", mark: "NLP", title: "Fake Review Detection", subtitle: "Machine Learning", description: "An NLP-based classification system designed to identify deceptive online reviews.", tech: ["Python", "Scikit-learn", "TF-IDF", "Logistic Regression", "Naive Bayes"], highlights: ["Text preprocessing, TF-IDF and feature extraction", "Compared Logistic Regression and Naive Bayes", "Achieved 88.9% accuracy using Logistic Regression"] },
-  { n: "02", mark: "HV", title: "Health Vault", subtitle: "Patient information management", description: "A web application for storing and managing patient health records in an organized interface.", tech: ["React.js", "MongoDB", "JavaScript", "HTML", "CSS"], highlights: ["Built a responsive React.js interface", "Implemented MongoDB integration", "Focused on scalability, usability and organized health-data storage"] },
-  { n: "03", mark: "G", title: "Virus Spread Simulation", subtitle: "Graph algorithms", description: "A graph-based simulation for analyzing disease transmission across connected networks.", tech: ["Python", "Graph Algorithms"], highlights: ["Used graph traversal techniques", "Visualized spread patterns and network dynamics", "Studied connected-system behaviour with graph algorithms"] },
+  { n: "01", mark: "CV", title: "Department Occupancy Tracking", subtitle: "Computer Vision · Real-Time AI", description: "A camera-based monitoring system for detecting and tracking people entering and leaving a department.", image: "/images/projects/occupancy-tracking.webp", repo: "https://github.com/vigneshwar0246/dept-cam-project", tech: ["YOLO11n", "ByteTrack", "FastAPI", "MongoDB", "React"], highlights: ["YOLO11n person detection with ByteTrack multi-object tracking", "Virtual line crossing and entry / exit event counting", "Repository verified; dashboard and camera integrations remain an active implementation area"] },
+  { n: "02", mark: "DT", title: "AERION", subtitle: "UAV Aero Engine Digital Twin", description: "An AI-assisted research demonstrator for UAV aero-engine health monitoring using simulated telemetry and engineering diagnostics.", image: "/images/projects/aerion-uav.webp", repo: "https://github.com/vigneshwar0246/Digital-twin-for-UAV-Drone", tech: ["FastAPI", "React", "Three.js", "Machine Learning"], highlights: ["Telemetry simulation, digital-twin state and mission history concepts", "Physics-informed diagnostics and experimental fault classification", "Second Prize — EXODIA 2K26; simulated and research-stage, not flight-certified"] },
+  { n: "03", mark: "AI", title: "Trikon Voice AI", subtitle: "Generative AI · Speech AI", description: "A local-first voice assistant combining speech recognition, local language-model inference and speech synthesis.", image: "/images/projects/trikon-voice-ai.webp", repo: "https://github.com/vigneshwar0246/trikon-ai-assistant", tech: ["Faster-Whisper", "Ollama", "Qwen 2.5 3B", "Piper TTS", "FastAPI"], highlights: ["Speech-to-text, local LLM response generation and text-to-speech", "React / TypeScript interface with conversation-focused interaction", "English and Hindi support are represented as repository scope; no unsupported wake-word claim"] },
+  { n: "04", mark: "TM", title: "Tamil Mandram", subtitle: "UI/UX · Cultural Technology", description: "An interactive digital experience for exploring Tamil culture, language, heritage and traditions.", image: "/images/projects/tamil-heritage.webp", repo: "https://github.com/vigneshwar0246/tamil-mandram-", tech: ["React", "JavaScript", "Responsive UI", "Visual Storytelling"], highlights: ["Cultural content presented through an expressive visual system", "Responsive navigation and interactive frontend details", "No AI functionality claimed; scope is cultural web experience and UI implementation"] },
+  { n: "05", mark: "TF", title: "TRAFFIQ CLOUD", subtitle: "Smart Traffic · UI Designathon", description: "A smart-traffic dashboard prototype for presenting road conditions, camera views, incidents and infrastructure analytics.", image: "/images/projects/traffiq-cloud.webp", repo: "https://github.com/vigneshwar0246/ui-designathon", tech: ["React", "Dashboard UI", "Charts", "Responsive Design"], highlights: ["Traffic monitoring, road / camera interface and incident-management concepts", "Report and junction-timing interface presented as prototype UX", "FIRST PRIZE — CLOUDFEST'26; dashboard data is illustrative"] },
+  { n: "06", mark: "IoT", title: "Pneumatic Cylinder Twin", subtitle: "Industrial AI · Predictive Maintenance", description: "A simulation-based digital twin demonstrator for pneumatic cylinder health monitoring and maintenance analytics.", image: "/images/projects/pneumatic-digital-twin.webp", repo: "https://github.com/vigneshwar0246/AI-Digital-Twin-for-Pneumatic-Cylinder-Health-Monitoring", tech: ["FastAPI", "React", "MQTT", "Docker", "Anomaly Detection"], highlights: ["Pressure, temperature and position telemetry concepts", "Fault classification, health scoring and RUL estimation workflows", "Simulation-based results; physical hardware testing is not claimed"] },
+  { n: "07", mark: "RD", title: "SmartRoadAI", subtitle: "Edge AI · Smart Cities", description: "A road-monitoring platform concept combining vehicle detection, traffic counting and geospatial incident reporting.", image: "/images/projects/smartroad-ai.webp", repo: "https://github.com/vigneshwar0246/sih26124_vicky-", tech: ["YOLO", "Tracking", "Leaflet", "GPS", "Edge AI"], highlights: ["Vehicle / pedestrian detection and traffic-counting workflow", "Mobile camera, map and incident-reporting concepts", "Experimental road-condition features; no production deployment claim"] },
 ];
 
 function Icon({ name, size = 20 }: { name: string; size?: number }) {
@@ -51,7 +51,6 @@ export default function Home() {
   const [introVisible, setIntroVisible] = useState(true);
   const [introLeaving, setIntroLeaving] = useState(false);
   const introSectionRef = useRef<HTMLDivElement>(null);
-  const introVideoRef = useRef<HTMLVideoElement>(null);
   const introCopyRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const [toast, setToast] = useState("");
@@ -72,58 +71,14 @@ export default function Home() {
     }, 1050);
   };
 
+  // Smooth page scrolling remains independent from the intro video.
   useEffect(() => {
-    const section = introSectionRef.current;
-    const stage = section?.querySelector<HTMLElement>(".cinematic-intro-sticky");
-    const copy = introCopyRef.current;
-    const video = introVideoRef.current;
-    if (!section || !stage || !copy || !video) return;
-    video.playbackRate = 0.85;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const lines = copy.querySelectorAll<HTMLElement>(".intro-line");
-    let disposed = false;
-    let removeIntroTimer = 0;
-    let overlayFadeTimer = 0;
-
-    const finishIntro = () => {
-      if (disposed || introLeaving) return;
-      setIntroLeaving(true);
-      removeIntroTimer = window.setTimeout(() => {
-        if (!disposed) setIntroVisible(false);
-      }, 850);
-    };
-
-    video.addEventListener("ended", finishIntro);
-    if (reducedMotion) {
-      gsap.set(lines, { y: 0, opacity: 1 });
-      overlayFadeTimer = window.setTimeout(() => {
-        if (!disposed) gsap.to(lines, { opacity: 0, duration: 0.35, stagger: 0.05, ease: "power2.inOut" });
-      }, 3000);
-      return () => {
-        disposed = true;
-        window.clearTimeout(removeIntroTimer);
-        window.clearTimeout(overlayFadeTimer);
-        video.removeEventListener("ended", finishIntro);
-      };
-    }
-
-    const timeline = gsap.timeline();
-    timeline.fromTo(lines, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.32, ease: "power2.out" })
-      .to({}, { duration: 0.1 });
-    overlayFadeTimer = window.setTimeout(() => {
-      if (!disposed) gsap.to(lines, { y: -18, opacity: 0, duration: 0.75, stagger: 0.1, ease: "power2.inOut" });
-    }, 3000);
-
-    return () => {
-      disposed = true;
-      window.clearTimeout(removeIntroTimer);
-      window.clearTimeout(overlayFadeTimer);
-      video.removeEventListener("ended", finishIntro);
-      timeline.kill();
-      gsap.killTweensOf(lines);
-    };
+    const lenis = new Lenis({ autoRaf: false, anchors: true, smoothWheel: true, lerp: 0.075 });
+    lenisRef.current = lenis;
+    const frame = (time: number) => lenis.raf(time * 1000);
+    let raf = requestAnimationFrame(function loop(time) { frame(time); raf = requestAnimationFrame(loop); });
+    return () => { cancelAnimationFrame(raf); lenis.destroy(); lenisRef.current = null; };
   }, []);
-
   useEffect(() => {
     const cursor = document.querySelector<HTMLElement>(".cursor-dot");
     const halo = document.querySelector<HTMLElement>(".cursor-halo");
@@ -206,14 +161,15 @@ export default function Home() {
     {introVisible && (
       <section ref={introSectionRef} className={`cinematic-intro ${introLeaving ? "is-leaving" : ""}`} aria-label="Cinematic introduction">
         <div className="cinematic-intro-sticky">
-          <video ref={introVideoRef} src="/videos/intro.mp4" autoPlay muted playsInline preload="auto"  aria-hidden="true" />
+          <video src="/videos/intro.mp4" autoPlay muted playsInline preload="auto" onEnded={() => { setIntroLeaving(true); window.setTimeout(() => setIntroVisible(false), 700); }} aria-hidden="true" />
           <div className="intro-shade" aria-hidden="true" />
           <div ref={introCopyRef} className="intro-copy">
             <p className="intro-line intro-overline">VIGNESHWAR T. <span>·</span> AI / ML DEVELOPER</p>
             <h1 className="intro-line">Building intelligent<br /><i>systems through code.</i></h1>
             <p className="intro-line intro-caption">MACHINE LEARNING <span>·</span> DATA <span>·</span> SOFTWARE</p>
+            <button className="intro-cta" onClick={() => { setIntroLeaving(true); window.setTimeout(() => setIntroVisible(false), 400); }}>Enter portfolio <Icon name="arrow" size={16} /></button>
           </div>
-          <span className="intro-index" aria-hidden="true">01 — 04&nbsp;&nbsp; INTRODUCING</span>
+          <span className="intro-index" aria-hidden="true">INTRO / 01&nbsp;&nbsp; PLAYING</span>
         </div>
       </section>
     )}
@@ -241,26 +197,28 @@ export default function Home() {
 
     <header className="site-header"><a className="brand" href="#home" aria-label="Vigneshwar T home">VIGNESHWAR <em>T.</em></a>
       <button className="portal-back-btn" onClick={backToPortal} aria-label="Return to the four-key button menu">← Back</button>
-      <nav className={menu ? "nav-open" : ""} aria-label="Main navigation">{["home", "about", "skills", "projects", "education", "achievements", "contact"].map(id => <a key={id} className={active === id ? "active" : ""} href={`#${id}`} onClick={() => setMenu(false)}>{id}</a>)}</nav>
+      <nav className={menu ? "nav-open" : ""} aria-label="Main navigation">{["home", "about", "skills", "projects", "education", "experience", "achievements", "contact"].map(id => <a key={id} className={active === id ? "active" : ""} href={`#${id}`} onClick={() => setMenu(false)}>{id}</a>)}</nav>
       <button className="resume-btn" onClick={resume}>Resume <Icon name="arrow" size={16} /></button><button className="menu-btn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Toggle navigation"><Icon name={menu ? "close" : "menu"} /></button>
     </header>
 
     <main className={entered ? "site-entered" : ""}>
-      <section id="home" className="hero reveal"><div className="hero-copy"><div className="eyebrow"><span /> Open to learning, building & collaborating</div><p className="kicker">AI & MACHINE LEARNING UNDERGRADUATE</p><h1>Building intelligent solutions for <i>real-world</i> problems.</h1><p className="hero-text">AI & Machine Learning undergraduate with hands-on experience in Machine Learning, Deep Learning, NLP, and full-stack web development.</p><div className="hero-actions"><button className="primary" onClick={() => go("projects")}>View my projects <Icon name="arrow" /></button><button className="secondary" onClick={() => go("contact")}>Contact me</button></div><div className="hero-meta"><span><Icon name="location" size={17} /> Erode, Tamil Nadu, India</span><span className="social-row"><a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={socials.leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a></span></div></div>
-        <div className="portrait-wrap" aria-label="Vigneshwar T profile portrait"><div className="portrait-back" /><div className="portrait-ring" /><div className="portrait-card tilt-card">{!photoError ? <img src="/images/profile/my-photo1.png" alt="Vigneshwar T" onError={() => setPhotoError(true)} /> : <div className="portrait-fallback">VT</div>}<div className="portrait-shade" /><div className="portrait-label"><span>VIGNESHWAR T</span><small>AI · ML · WEB</small></div></div><div className="float-tag tag-a">PYTHON</div><div className="float-tag tag-b">NLP</div><div className="float-tag tag-c">REACT</div></div>
+      <section id="home" className="hero reveal"><div className="hero-copy"><div className="eyebrow"><span /> OPEN TO BUILDING INTELLIGENT SYSTEMS</div><p className="kicker">AI & MACHINE LEARNING ENGINEER</p><h1>Intelligence, built for <i>real life.</i></h1><p className="hero-text">I design and ship practical systems across Computer Vision, Generative AI, Digital Twins and full-stack engineering.</p><div className="hero-actions"><button className="primary" onClick={() => go("projects")}>View projects <Icon name="arrow" /></button><button className="secondary" onClick={() => go("contact")}>Contact me</button></div><div className="hero-meta"><span><Icon name="location" size={17} /> Erode, Tamil Nadu, India</span><span className="social-row"><a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={socials.leetcode} target="_blank" rel="noopener noreferrer">LeetCode</a></span></div></div>
+        <InteractiveIDCard />
       </section>
 
       <section id="about" className="section reveal"><SectionHead index="01" label="About me" title={<>Curious mind.<br /><i>Practical builder.</i></>} /><div className="about-grid"><p className="lead">I am an AI & Machine Learning undergraduate passionate about developing data-driven applications and intelligent software systems. I enjoy solving real-world problems using machine learning, natural language processing, software engineering, and emerging AI technologies. I continuously work to strengthen my problem-solving, data structures, algorithms, and development skills.</p><div className="about-cards">{[["brain", "AI & Machine Learning", "Building data-driven models and intelligent applications."], ["code", "Full-Stack Development", "Creating responsive experiences with modern web technologies."], ["spark", "Problem Solving", "Strengthening algorithms and analytical thinking through practice."]].map(x => <article key={x[1]} className="mini-card tilt-card"><Icon name={x[0]} /><h3>{x[1]}</h3><p>{x[2]}</p></article>)}</div></div></section>
 
       <section id="skills" className="section reveal"><SectionHead index="02" label="Capabilities" title={<>Technical <i>toolkit.</i></>} /><div className="skills-grid">{skillGroups.map(([name, skills], i) => <article className="skill-card tilt-card" key={name}><div className="skill-top"><span>0{i + 1}</span><h3>{name}</h3></div><div className="chips">{skills.map(s => <span key={s}>{s}</span>)}</div></article>)}</div></section>
 
-      <section id="projects" className="section projects reveal"><SectionHead index="03" label="Selected work" title={<>Featured <i>projects.</i></>} /><p className="section-intro">A selection of projects where AI, data, and development come together.</p><div className="project-list">{projects.map((p, i) => <article className="project-card tilt-card" key={p.n}><div className="project-visual"><span>{p.mark}</span><div className="node n1" /><div className="node n2" /><div className="node n3" /><div className="line l1" /><div className="line l2" /></div><div className="project-content"><div className="project-no">PROJECT / {p.n}</div><h3>{p.title}</h3><p className="project-sub">{p.subtitle}</p><p>{p.description}</p><div className="chips compact">{p.tech.slice(0, 4).map(t => <span key={t}>{t}</span>)}</div><button onClick={e => { lastTrigger.current = e.currentTarget; setModal(i); }}>Explore project <Icon name="arrow" /></button></div></article>)}</div></section>
+      <section id="projects" className="section projects reveal"><SectionHead index="03" label="Selected work" title={<>Featured <i>projects.</i></>} /><p className="section-intro">Seven repository-backed explorations across vision, voice, digital twins, culture and smart-city systems.</p><div className="project-list">{projects.map((p, i) => <article className="project-card tilt-card" key={p.n}><div className="project-visual"><img src={p.image} alt={`${p.title} project illustration`} /><span>{p.mark}</span></div><div className="project-content"><div className="project-no">PROJECT / {p.n}</div><h3>{p.title}</h3><p className="project-sub">{p.subtitle}</p><p>{p.description}</p><div className="chips compact">{p.tech.slice(0, 4).map(t => <span key={t}>{t}</span>)}</div><div className="project-actions"><button onClick={e => { lastTrigger.current = e.currentTarget; setModal(i); }}>Explore details <Icon name="arrow" /></button><a href={p.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></article>)}</div></section>
 
       <section id="education" className="section reveal"><SectionHead index="04" label="Learning path" title={<>Education <i>timeline.</i></>} /><div className="timeline">{[["2028", "Kongu Engineering College, Erode", "B.Tech - Artificial Intelligence & Machine Learning", "CGPA: 7.94/10 · Expected graduation: 2028"], ["2024", "Maharishi International Residential School, Sriperumbudur", "CBSE Class XII", "68%"], ["2022", "Maharishi International Residential School, Sriperumbudur", "CBSE Class X", "72%"]].map((e, i) => <article key={e[0]} className="timeline-item"><span className="timeline-year">{e[0]}</span><div><small>{i === 0 ? "CURRENT" : "ACADEMIC"}</small><h3>{e[1]}</h3><p>{e[2]}</p><strong>{e[3]}</strong></div></article>)}</div></section>
 
-      <section id="achievements" className="section reveal"><SectionHead index="05" label="Milestones" title={<>Highlights & <i>achievements.</i></>} /><div className="achievement-grid">{[["01", "Thinkathon Semi-Finalist", "Recognized for the Health Vault healthcare management project."], ["02", "Algorithmic practice", "Regularly practise Data Structures and Algorithms on LeetCode."], ["03", "Technical communication", "Presented research papers at technical symposiums and engineering events."], ["04", "Applied building", "Built Fake Review Detection, Virus Spread Simulation, and Health Vault."]].map(a => <article key={a[0]}><span>{a[0]}</span><h3>{a[1]}</h3><p>{a[2]}</p></article>)}</div><div className="cert-row"><div><span className="section-tag">CERTIFICATIONS</span><h2>Continued <i>learning.</i></h2></div>{["C, C++ Programming", "Advanced C Programming", "Advanced Java Programming"].map((c, i) => <article key={c}><span>0{i + 1}</span><h3>{c}</h3></article>)}</div></section>
+      <section id="experience" className="section reveal"><SectionHead index="05" label="Experience" title={<>Research-minded.<br /><i>Builder-led.</i></>} /><div className="experience-card"><span className="section-tag">07 DEC 2026 — PRESENT</span><h3>Trikon Software Labs LLP</h3><p className="project-sub">AI Intern</p><p>Artificial Intelligence and Machine Learning research and development, with a focus on model evaluation, implementation and building AI-powered applications.</p><div className="chips compact"><span>AI / ML R&amp;D</span><span>Model evaluation</span><span>Applied systems</span></div></div></section>
 
-      <section id="contact" className="section contact reveal"><div className="contact-copy"><span className="section-tag">06 / CONTACT</span><h2>Let&apos;s build something <i>meaningful.</i></h2><p>Have an opportunity, project idea, or collaboration in mind? Feel free to reach out.</p><div className="contact-links"><a href="mailto:vigneshwar0246@gmail.com"><Icon name="mail" />vigneshwar0246@gmail.com</a><a href="tel:+916381059809"><Icon name="phone" />+91 63810 59809</a><span><Icon name="location" />Erode, Tamil Nadu, India</span></div><div className="social-row large"><a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div>
+      <section id="achievements" className="section reveal"><SectionHead index="06" label="Recognition" title={<>Achievements & <i>recognition.</i></>} /><div className="achievement-grid"><article><span>01 / TECHVORTEX&apos;26</span><h3>First Prize</h3><p>24-hour hackathon · 18–19 September 2026 · KEC Coding Forum.</p></article><article><span>02 / CLOUDFEST&apos;26</span><h3>First Prize</h3><p>UI Designathon · 15 October 2026 · Cloud Users Group.</p></article><article><span>03 / EXODIA 2K26</span><h3>Second Prize</h3><p>Project Presentation · 12 October 2026 · KEC ISTE Students&apos; Chapter.</p></article></div><div className="certificate-grid">{[["Screenshot 2026-11-30 213632.png", "TECHVORTEX&apos;26", "First Prize — 24-Hour Hackathon"], ["Screenshot 2026-11-30 215308.png", "CLOUDFEST&apos;26", "First Prize — UI Designathon"], ["Exodia Winners .png", "EXODIA 2K26", "Second Prize — Project Presentation"]].map(([image, title, caption], i) => <article className="certificate-card" key={title}><div className="certificate-image"><img src={`/images/certificates/${image}`} alt={`${title} certificate`} /><span>ORIGINAL CERTIFICATE</span></div><small>0{i + 1}</small><h3 dangerouslySetInnerHTML={{ __html: title }} /><p>{caption}</p></article>)}</div></section>
+
+      <section id="contact" className="section contact reveal"><div className="contact-copy"><span className="section-tag">07 / CONTACT</span><h2>Let&apos;s build something <i>meaningful.</i></h2><p>Have an opportunity, project idea, or collaboration in mind? Feel free to reach out.</p><div className="contact-links"><a href="mailto:vigneshwar0246@gmail.com"><Icon name="mail" />vigneshwar0246@gmail.com</a><a href="tel:+916381059809"><Icon name="phone" />+91 63810 59809</a><span><Icon name="location" />Erode, Tamil Nadu, India</span></div><div className="social-row large"><a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
         <form className="contact-form" onSubmit={submit} noValidate><label>Name<input name="name" maxLength={80} autoComplete="name" aria-describedby="name-error" /><small id="name-error" className="field-error" /></label><label>Email<input name="email" type="email" maxLength={120} autoComplete="email" aria-describedby="email-error" /><small id="email-error" className="field-error" /></label><label>Message<textarea name="message" rows={5} maxLength={1000} aria-describedby="message-error" /><small id="message-error" className="field-error" /></label><button className="primary" type="submit">Send message <Icon name="arrow" /></button><p className="privacy">This form is a front-end demonstration and does not transmit or store your information. <a href="mailto:vigneshwar0246@gmail.com">Send an email directly.</a></p></form>
       </section>
     </main>
@@ -271,4 +229,23 @@ export default function Home() {
   </>;
 }
 
+function InteractiveIDCard() {
+  const [flipped, setFlipped] = useState(false);
+  const [tilt, setTilt] = useState({ x: 0, y: -7 });
+  const onMove = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = event.currentTarget.getBoundingClientRect();
+    setTilt({ x: ((event.clientY - box.top) / box.height - 0.5) * -8, y: ((event.clientX - box.left) / box.width - 0.5) * 12 });
+  };
+  return <div className="id-card-stage" onMouseMove={onMove} onMouseLeave={() => setTilt({ x: 0, y: -7 })}>
+    <button className={`id-card ${flipped ? "is-flipped" : ""}`} style={{ "--card-x": `${tilt.x}deg`, "--card-y": `${tilt.y}deg` } as CSSProperties} onClick={() => setFlipped(value => !value)} aria-label={flipped ? "Show front of ID card" : "Show back of ID card"}>
+      <span className="id-card-face id-card-front"><span className="card-corner">VT / 026</span><span className="card-status">AVAILABLE TO BUILD</span><div className="id-photo"><img src="/images/profile/vicky1.jpeg" alt="Vigneshwar" /></div><span className="id-name">Vigneshwar</span><span className="id-role">AI &amp; Machine Learning Engineer</span><span className="id-footer">COMPUTER VISION · GEN AI · DIGITAL TWINS</span></span>
+      <span className="id-card-face id-card-back"><span className="card-corner">PORTFOLIO / 01</span><span className="id-back-title">SYSTEMS<br /><i>with purpose.</i></span><p>I build practical intelligent systems across perception, language and engineering workflows.</p><div className="id-back-grid"><span>VISION</span><span>LLMs</span><span>FULL-STACK</span><span>SIMULATION</span></div><span className="id-footer">github.com/vigneshwar0246</span></span>
+    </button>
+    <span className="id-card-hint">CLICK TO FLIP / MOVE TO TILT</span><span className="card-tag card-tag-one">PYTHON</span><span className="card-tag card-tag-two">NLP</span><span className="card-tag card-tag-three">REACT</span>
+  </div>;
+}
+
 function SectionHead({ index, label, title }: { index: string; label: string; title: ReactNode }) { return <div className="section-head"><span className="section-tag">{index} / {label}</span><h2>{title}</h2></div>; }
+
+

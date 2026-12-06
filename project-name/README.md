@@ -48,7 +48,8 @@ The backend is an Express server for handling contact form submissions and datab
 ## Personalize
 
 - The resume PDF is located at `frontend/public/resume.pdf`. You can replace this file to update your resume.
-- The large profile image uses `frontend/public/images/profile/my-photo1.png`. 
+- The large profile image uses `frontend/public/images/profile/Gemini_Generated_Image_mxou75mxou75mxou.png`. 
 - Update project repository links in `frontend/app/page.tsx` after the projects are published.
 
 The contact form is currently a front-end demonstration. The direct email link is the functional contact option.
+
