@@ -167,7 +167,6 @@ export default function Home() {
             <p className="intro-line intro-overline">VIGNESHWAR T. <span>·</span> AI / ML DEVELOPER</p>
             <h1 className="intro-line">Building intelligent<br /><i>systems through code.</i></h1>
             <p className="intro-line intro-caption">MACHINE LEARNING <span>·</span> DATA <span>·</span> SOFTWARE</p>
-            <button className="intro-cta" onClick={() => { setIntroLeaving(true); window.setTimeout(() => setIntroVisible(false), 400); }}>Enter portfolio <Icon name="arrow" size={16} /></button>
           </div>
           <span className="intro-index" aria-hidden="true">INTRO / 01&nbsp;&nbsp; PLAYING</span>
         </div>
@@ -237,12 +236,13 @@ function InteractiveIDCard() {
     const box = event.currentTarget.getBoundingClientRect();
     setTilt({ x: ((event.clientY - box.top) / box.height - 0.5) * -8, y: ((event.clientX - box.left) / box.width - 0.5) * 12 });
   };
-  return <div className="id-card-stage" onMouseMove={onMove} onMouseLeave={() => setTilt({ x: 0, y: -7 })}>
-    <button className={`id-card ${flipped ? "is-flipped" : ""}`} style={{ "--card-x": `${tilt.x}deg`, "--card-y": `${tilt.y}deg` } as CSSProperties} onClick={() => setFlipped(value => !value)} aria-label={flipped ? "Show front of ID card" : "Show back of ID card"}>
-      <span className="id-card-face id-card-front"><span className="card-corner">VT / 026</span><span className="card-status">AVAILABLE TO BUILD</span><div className="id-photo"><img src="/images/profile/vicky1.jpeg" alt="Vigneshwar" /></div><span className="id-name">Vigneshwar</span><span className="id-role">AI &amp; Machine Learning Engineer</span><span className="id-footer">COMPUTER VISION · GEN AI · DIGITAL TWINS</span></span>
-      <span className="id-card-face id-card-back"><span className="card-corner">PORTFOLIO / 01</span><span className="id-back-title">SYSTEMS<br /><i>with purpose.</i></span><p>I build practical intelligent systems across perception, language and engineering workflows.</p><div className="id-back-grid"><span>VISION</span><span>LLMs</span><span>FULL-STACK</span><span>SIMULATION</span></div><span className="id-footer">github.com/vigneshwar0246</span></span>
+    return <div className="id-card-stage" onMouseMove={onMove} onMouseLeave={() => setTilt({ x: 0, y: -7 })}>
+      <span className="id-tag-connector" aria-hidden="true"><span className="id-tag-hole" /></span>
+      <button className={`id-card ${flipped ? "is-flipped" : ""}`} style={{ "--card-x": `${tilt.x}deg`, "--card-y": `${tilt.y}deg` } as CSSProperties} onClick={() => setFlipped(value => !value)} aria-label={flipped ? "Show front of ID card" : "Show back of ID card"}>
+        <span className="id-card-face id-card-front"><span className="card-corner">VT / 026</span><span className="card-status">AVAILABLE TO BUILD</span><div className="id-photo"><img src="/images/profile/vicky1.jpeg" alt="Vigneshwar" /></div><span className="id-name">Vigneshwar</span><span className="id-role">AI &amp; Machine Learning Engineer</span><span className="id-footer">COMPUTER VISION · GEN AI · DIGITAL TWINS</span></span>
+        <span className="id-card-face id-card-back"><span className="card-corner">PORTFOLIO / 01</span><span className="id-back-title">SYSTEMS<br /><i>with purpose.</i></span><p>I build practical intelligent systems across perception, language and engineering workflows.</p><div className="id-back-grid"><span>VISION</span><span>LLMs</span><span>FULL-STACK</span><span>SIMULATION</span></div><span className="id-footer">github.com/vigneshwar0246</span></span>
     </button>
-    <span className="id-card-hint">CLICK TO FLIP / MOVE TO TILT</span><span className="card-tag card-tag-one">PYTHON</span><span className="card-tag card-tag-two">NLP</span><span className="card-tag card-tag-three">REACT</span>
+    <span className="id-card-hint">CLICK TO FLIP / MOVE TO TILT</span>
   </div>;
 }
 
