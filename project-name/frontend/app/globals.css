@@ -90,7 +90,7 @@ body{background:radial-gradient(circle at 84% 4%,#f4f5f1 0,transparent 34%),#e2e
 
 /* Pendulum constraint: one Z axis only, never a flip or continuous spin. */
 .id-card-stage{perspective:1200px}.id-card{transform-style:preserve-3d;transform-origin:50% -42px;transform:rotateZ(0deg) rotateY(0deg);transition:none;will-change:transform}.id-card-face{backface-visibility:hidden}.id-card-back{display:flex}.id-strap{transform-origin:50% 0}.id-tag-connector{transform-origin:50% 0}.id-card-hint{font-size:9px}
-@media(prefers-reduced-motion:reduce){.id-card{transform:rotateZ(0deg) rotateY(0deg)!important}.id-strap,.id-tag-connector{transform:translateX(-50%) rotateZ(0deg)!important}}
+@media(prefers-reduced-motion:reduce){.id-card,.id-strap,.id-tag-connector{transition:none}}
 
 /* Back-face ornament: remove the diagonal stripe and keep the dragon behind the copy. */
 .id-card-back:before{background:none!important}.id-card-back .card-corner,.id-card-back .id-back-title,.id-card-back p,.id-card-back .id-back-grid,.id-card-back .id-footer{z-index:1}

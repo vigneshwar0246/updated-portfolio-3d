@@ -165,7 +165,7 @@ export default function Home() {
           <video src="/videos/intro.mp4" autoPlay muted playsInline preload="auto" onEnded={() => { setIntroLeaving(true); window.setTimeout(() => setIntroVisible(false), 700); }} aria-hidden="true" />
           <div className="intro-shade" aria-hidden="true" />
           <div ref={introCopyRef} className="intro-copy">
-            <p className="intro-line intro-overline">VIGNESHWAR T. <span>·</span> AI / ML DEVELOPER</p>
+            <p className="intro-line intro-overline">VIGNESHWAR T. AI / ML DEVELOPER</p>
             <h1 className="intro-line">Building intelligent<br /><i>systems through code.</i></h1>
             <p className="intro-line intro-caption">MACHINE LEARNING <span>·</span> DATA <span>·</span> SOFTWARE</p>
           </div>
@@ -239,16 +239,13 @@ function InteractiveIDCard() {
   const flipRef = useRef({ angle: 0, target: 0, velocity: 0 });
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      cardRef.current?.style.setProperty("transform", "rotateZ(0deg) rotateY(0deg)");
-      return;
-    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
     physicsRef.current.startedAt = performance.now();
     const tick = (time: number) => {
       const physics = physicsRef.current;
       const elapsed = time - physics.startedAt;
-      if (!dragRef.current.active) {
+      if (!dragRef.current.active && !reducedMotion) {
         const entrance = elapsed < 4800;
         if (entrance) {
           physics.velocity += -physics.angle * 0.009;
@@ -260,7 +257,7 @@ function InteractiveIDCard() {
         }
         physics.angle += physics.velocity;
       }
-      const maxAngle = performance.now() < dragRef.current.interactionUntil ? 60 : (elapsed < 4800 ? 50 : 11);
+      const maxAngle = performance.now() < dragRef.current.interactionUntil ? 60 : (reducedMotion ? 11 : (elapsed < 4800 ? 50 : 11));
       physics.angle = Math.max(-maxAngle, Math.min(maxAngle, physics.angle));
       if (Math.abs(physics.angle) >= maxAngle && Math.sign(physics.velocity) === Math.sign(physics.angle)) physics.velocity = 0;
       const flip = flipRef.current;
@@ -280,6 +277,7 @@ function InteractiveIDCard() {
   }, []);
 
   const onPointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    event.preventDefault();
     const drag = dragRef.current;
     drag.active = true; drag.moved = false; drag.lastX = event.clientX; drag.lastTime = performance.now();
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -287,6 +285,7 @@ function InteractiveIDCard() {
   const onPointerMove = (event: React.PointerEvent<HTMLButtonElement>) => {
     const drag = dragRef.current;
     if (!drag.active) return;
+    event.preventDefault();
     const now = performance.now(); const dt = Math.max(8, now - drag.lastTime);
     const dx = event.clientX - drag.lastX;
     if (Math.abs(dx) > 3) drag.moved = true;
