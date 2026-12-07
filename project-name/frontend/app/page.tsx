@@ -235,7 +235,7 @@ function InteractiveIDCard() {
   const strapRef = useRef<HTMLSpanElement>(null);
   const connectorRef = useRef<HTMLSpanElement>(null);
   const dragRef = useRef({ active: false, moved: false, lastX: 0, lastTime: 0, interactionUntil: 0 });
-  const physicsRef = useRef({ angle: 0, velocity: 0.8, startedAt: 0 });
+  const physicsRef = useRef({ angle: 0, velocity: 1.6, startedAt: 0 });
   const flipRef = useRef({ angle: 0, target: 0, velocity: 0 });
 
   useEffect(() => {
@@ -251,16 +251,16 @@ function InteractiveIDCard() {
       if (!dragRef.current.active) {
         const entrance = elapsed < 4800;
         if (entrance) {
-          physics.velocity += -physics.angle * 0.0048;
-          physics.velocity *= 0.982;
+          physics.velocity += -physics.angle * 0.009;
+          physics.velocity *= 0.974;
         } else {
-          const idleTarget = Math.sin(time / 1500) * 3.8 + Math.sin(time / 2650) * 1.1;
-          physics.velocity += (idleTarget - physics.angle) * 0.0024;
-          physics.velocity *= 0.963;
+          const idleTarget = Math.sin(time / 1500) * 7.6 + Math.sin(time / 2650) * 2.2;
+          physics.velocity += (idleTarget - physics.angle) * 0.0048;
+          physics.velocity *= 0.946;
         }
         physics.angle += physics.velocity;
       }
-      const maxAngle = performance.now() < dragRef.current.interactionUntil ? 30 : (elapsed < 4800 ? 25 : 5.5);
+      const maxAngle = performance.now() < dragRef.current.interactionUntil ? 60 : (elapsed < 4800 ? 50 : 11);
       physics.angle = Math.max(-maxAngle, Math.min(maxAngle, physics.angle));
       if (Math.abs(physics.angle) >= maxAngle && Math.sign(physics.velocity) === Math.sign(physics.angle)) physics.velocity = 0;
       const flip = flipRef.current;
@@ -291,8 +291,8 @@ function InteractiveIDCard() {
     const dx = event.clientX - drag.lastX;
     if (Math.abs(dx) > 3) drag.moved = true;
     const physics = physicsRef.current;
-    physics.angle = Math.max(-30, Math.min(30, physics.angle + dx * 0.18));
-    physics.velocity = Math.max(-1.25, Math.min(1.25, (dx / dt) * 0.18 * 16));
+    physics.angle = Math.max(-60, Math.min(60, physics.angle + dx * 0.36));
+    physics.velocity = Math.max(-2.5, Math.min(2.5, (dx / dt) * 0.36 * 16));
     drag.interactionUntil = now + 2400;
     drag.lastX = event.clientX; drag.lastTime = now;
   };
