@@ -155,7 +155,10 @@ export default function Home() {
     const first = Object.keys(errors)[0];
     Object.entries(errors).forEach(([key, value]) => { form.querySelector<HTMLElement>(`#${key}-error`)!.textContent = value; (form.elements.namedItem(key) as HTMLElement).setAttribute("aria-invalid", "true"); });
     if (first) return (form.elements.namedItem(first) as HTMLElement).focus();
-    form.reset(); showToast("Thanks for reaching out! This demo form is ready to connect to an email service.");
+    const subject = `Portfolio enquiry from ${name}`;
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    window.location.href = `mailto:vigneshwar0246@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    form.reset();
   };
 
   return <>
@@ -219,7 +222,7 @@ export default function Home() {
       <section id="achievements" className="section reveal"><SectionHead index="06" label="Recognition" title={<>Achievements & <i>recognition.</i></>} /><div className="certificate-grid">{[["Screenshot 2026-11-30 213632.png", "TECHVORTEX&apos;26", "First Prize — 24-Hour Hackathon"], ["Screenshot 2026-11-30 215308.png", "CLOUDFEST&apos;26", "First Prize — UI Designathon"], ["Screenshot 2026-11-30 224838.png", "EXODIA 2K26", "Second Prize — Project Presentation"]].map(([image, title, caption], i) => <article className="certificate-card" key={title}><div className="certificate-image"><img src={`/images/certificates/${image}`} alt={`${title} certificate`} /></div><small>0{i + 1}</small><h3 dangerouslySetInnerHTML={{ __html: title }} /><p>{caption}</p><a className="certificate-download" href={`/images/certificates/${image}`} download>Download certificate ↓</a></article>)}</div></section>
 
       <section id="contact" className="section contact reveal"><div className="contact-copy"><span className="section-tag">07 / CONTACT</span><h2>Let&apos;s build something <i>meaningful.</i></h2><p>Have an opportunity, project idea, or collaboration in mind? Feel free to reach out.</p><div className="contact-links"><a href="mailto:vigneshwar0246@gmail.com"><Icon name="mail" />vigneshwar0246@gmail.com</a><a href="tel:+916381059809"><Icon name="phone" />+91 63810 59809</a><span><Icon name="location" />Erode, Tamil Nadu, India</span></div><div className="social-row large"><a href={socials.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-        <form className="contact-form" onSubmit={submit} noValidate><label>Name<input name="name" maxLength={80} autoComplete="name" aria-describedby="name-error" /><small id="name-error" className="field-error" /></label><label>Email<input name="email" type="email" maxLength={120} autoComplete="email" aria-describedby="email-error" /><small id="email-error" className="field-error" /></label><label>Message<textarea name="message" rows={5} maxLength={1000} aria-describedby="message-error" /><small id="message-error" className="field-error" /></label><button className="primary" type="submit">Send message <Icon name="arrow" /></button><p className="privacy">This form is a front-end demonstration and does not transmit or store your information. <a href="mailto:vigneshwar0246@gmail.com">Send an email directly.</a></p></form>
+        <form className="contact-form" onSubmit={submit} noValidate><label>Name<input name="name" maxLength={80} autoComplete="name" aria-describedby="name-error" required /><small id="name-error" className="field-error" /></label><label>Email<input name="email" type="email" maxLength={120} autoComplete="email" aria-describedby="email-error" required /><small id="email-error" className="field-error" /></label><label>Message<textarea name="message" rows={5} maxLength={1000} aria-describedby="message-error" required /><small id="message-error" className="field-error" /></label><button className="primary" type="submit">Send message <Icon name="arrow" /></button><p className="privacy">Submitting opens your email app with the message addressed to <a href="mailto:vigneshwar0246@gmail.com">vigneshwar0246@gmail.com</a>.</p></form>
       </section>
     </main>
 
